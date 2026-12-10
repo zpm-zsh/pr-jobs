@@ -10,6 +10,14 @@ PROMPT='$pr_jobs ...REST OF PROMPT'
 
 This plugin is made to be fast. It runs in the background and updates information only when needed.
 
+## Settings
+
+Set these before the prompt is drawn; they are read on every prompt.
+
+| Variable | Default | Description |
+|---|---|---|
+| `PR_JOBS_SYMBOL` | empty | Symbol shown while background jobs exist |
+
 ## Installation
 
 ### This plugin depends on [zsh-colors](https://github.com/zpm-zsh/colors).
