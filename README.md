@@ -16,7 +16,7 @@ Set these before the prompt is drawn; they are read on every prompt.
 
 | Variable | Default | Description |
 |---|---|---|
-| `PR_JOBS_SYMBOL` | empty | Symbol shown while background jobs exist |
+| `PR_JOBS_SYMBOL` | `` | Symbol shown while background jobs exist |
 
 ## Installation
 

@@ -3,9 +3,11 @@ source "${PROMPT_BUILDER:-$HOME/Projects/GitHub/zpm-zsh/prompt-builder}/ci/harne
 
 load_plugin colors
 load_plugin pr-jobs
+local default_symbol="$PR_JOBS_SYMBOL"
 
 run_hooks
 assert_eq '' "$pr_jobs" 'empty without background jobs'
+assert_eq $'\xef\x83\xb3' "$default_symbol" 'default symbol is the Nerd Font bell U+F0F3'
 
 PR_JOBS_SYMBOL='J'
 sleep 5 &
