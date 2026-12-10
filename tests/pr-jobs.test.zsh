@@ -19,4 +19,11 @@ wait 2>/dev/null
 run_hooks
 assert_eq '' "$pr_jobs" 'empty again once the job is gone'
 
+PR_JOBS_SYMBOL='%'
+sleep 5 &
+run_hooks
+assert_match '%' "$(plain "$pr_jobs")" 'a literal % in the symbol is shown'
+assert_eq 0 "$(plain "$pr_jobs" | grep -c '%{')" 'a literal % does not open a prompt escape'
+kill %1 2>/dev/null; wait 2>/dev/null
+
 harness_finish

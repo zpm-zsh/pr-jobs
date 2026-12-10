@@ -13,7 +13,7 @@ typeset -g pr_jobs=''
 
 function _pr_jobs() {
   if (( $#jobstates )); then
-    pr_jobs=" %{$c[blue]$c[bold]$c[dim]%}$PR_JOBS_SYMBOL%{$c[reset]%}"
+    pr_jobs=" %{$c[blue]$c[bold]$c[dim]%}${PR_JOBS_SYMBOL//\%/%%}%{$c[reset]%}"
   else
     pr_jobs=''
   fi
