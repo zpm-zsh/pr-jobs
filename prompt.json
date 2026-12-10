@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-jobs",
+  "name": "Jobs",
+  "description": "Marker shown while background jobs exist.",
+  "target": "segment",
+  "variable": "pr_jobs",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors"
+    ]
+  },
+  "settings": {
+    "PR_JOBS_SYMBOL": {
+      "type": "string",
+      "default": "",
+      "description": "Symbol shown while background jobs exist."
+    }
+  },
+  "variants": [
+    {
+      "id": "jobs",
+      "description": "At least one background job: the symbol in blue.",
+      "sample": [
+        {
+          "text": "{PR_JOBS_SYMBOL}",
+          "style": [
+            "blue",
+            "bold",
+            "dim"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No background jobs.",
+      "sample": []
+    }
+  ]
+}

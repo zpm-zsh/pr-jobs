@@ -1,16 +1,19 @@
-: ${PR_JOBS_PREFIX:=" "}
-: ${PR_JOBS_SUFFIX:=""}
+0="${${ZERO:-${0:#$ZSH_ARGZERO}}:-${(%):-%N}}"
+0="${${(M)0:#/*}:-$PWD/$0}"
+
 : ${PR_JOBS_SYMBOL:=""}
 
-DEPENDENCES_ZSH+=( zpm-zsh/colors )
-
 if (( $+functions[zpm] )); then
-  zpm zpm-zsh/colors,inline
+  zpm load zpm-zsh/colors
 fi
 
-_pr_jobs() {
-  if [[ -n "$(jobs)" ]] ; then
-    pr_jobs="$PR_JOBS_PREFIX%{$c[blue]$c_bold$c_dim%}$PR_JOBS_SYMBOL%{$c_reset%}$PR_JOBS_SUFFIX"
+zmodload zsh/parameter
+
+typeset -g pr_jobs=''
+
+function _pr_jobs() {
+  if (( $#jobstates )); then
+    pr_jobs=" %{$c[blue]$c[bold]$c[dim]%}${PR_JOBS_SYMBOL//\%/%%}%{$c[reset]%}"
   else
     pr_jobs=''
   fi
@@ -18,3 +21,4 @@ _pr_jobs() {
 
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _pr_jobs
+_pr_jobs
