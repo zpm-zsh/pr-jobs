@@ -22,6 +22,9 @@
     {
       "id": "jobs",
       "description": "At least one background job: the symbol in blue.",
+      "when": {
+        "jobs": true
+      },
       "sample": [
         {
           "text": "{PR_JOBS_SYMBOL}",
